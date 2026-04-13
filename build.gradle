@@ -6,19 +6,20 @@ apply plugin: 'groovy'
 apply plugin: "net.serenity-bdd.serenity-gradle-plugin"
 
 
-
-def serenityVersion = '4.2.22'
-def cucumberVersion = '7.20.1'
-def junitPlatformVersion = '1.11.4'
-def junitJupiterVersion = '5.11.4'
-compileJava.options.encoding = "UTF-8"
-compileTestJava.options.encoding = "UTF-8"
-
-
 repositories {
     mavenLocal()
     mavenCentral()
 }
+ext {
+    serenityVersion = '4.2.22'
+    cucumberVersion = '7.20.1'
+    junitPlatformVersion = '1.11.4'
+    junitJupiterVersion = '5.11.4'
+}
+
+compileJava.options.encoding = "UTF-8"
+compileTestJava.options.encoding = "UTF-8"
+
 
 buildscript {
     repositories {
@@ -33,34 +34,42 @@ buildscript {
 
 
 dependencies {
-
+// Generar reportes detallados (HTML, evidencia, screenshots)
     implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+//Permite ejecutar Serenity sobre JUnit
     implementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
+
     implementation "net.serenity-bdd:serenity-ensure:${serenityVersion}"
+ //Integración Serenity + Cucumber
     implementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+ // Implementa el patrón Screenplay
     implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+ //Recursos visuales para los reportes HTML
     implementation "net.serenity-bdd:serenity-report-resources:${serenityVersion}"
+ //Permite interactuar con la web usando Screenplay:
     implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
 
+//Automatización de navegadores
     implementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+//Gestión automática de drivers
     implementation 'io.github.bonigarcia:webdrivermanager:5.9.2'
-
+//Permite mapear tablas Gherkin a objetos Java
     implementation "io.cucumber:datatable:${cucumberVersion}"
+
+//Permite ejecutar Cucumber con JUnit
     testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
 
-
-    implementation "net.serenity-bdd:serenity-junit:${serenityVersion}"
-    implementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
-    testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
-
-    implementation group: 'org.slf4j', name: 'slf4j-api', version: '2.0.9'
-    implementation group: 'org.slf4j', name: 'slf4j-simple', version: '2.0.9'
+//Es la interfaz estándar de logging en Java.
+    implementation 'org.slf4j:slf4j-api:2.0.9'
     implementation 'org.apache.logging.log4j:log4j-core:2.23.1'
+    implementation 'org.apache.logging.log4j:log4j-slf4j2-impl:2.23.1'
 
-    // Assertions
+
+    // Assertions Una aserción verifica que un valor sea el esperado.
+    //Si no se cumple, la prueba falla.
     testImplementation 'org.assertj:assertj-core:3.26.3'
     testImplementation 'org.hamcrest:hamcrest-all:1.3'
-
+//Datos de prueba
     implementation 'com.github.javafaker:javafaker:1.0.2'
     implementation 'org.reflections:reflections:0.10.2'
     compileOnly 'org.projectlombok:lombok:1.18.34'
