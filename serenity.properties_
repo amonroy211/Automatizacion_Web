@@ -7,18 +7,9 @@ chrome.capabilities.acceptSslCerts = true
 chrome.capabilities.handlesAlerts = true
 chrome_preferences.profile_default_content_settings.popups = 0
 chrome_preferences.pdfjs.disabled=true
-
-webdriver {
-driver = chrome
+webdriver.capabilities.goog:chromeOptions.args=--no-sandbox,--lang=es,--incognito,--disable-download-notification,--start-maximized,--test-type,--ignore-certificate-errors,--allow-running-insecure-content,--disable-translate,--always-authorize-plugins
 
 
-chrome {
-switches = [
-"--disable-notifications",
-"--disable-infobars",
-"--disable-extensions"
-]
-}
 
 #Timeots
 webdriver.timeouts.implicitlywait = 20000
